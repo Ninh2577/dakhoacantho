@@ -69,7 +69,12 @@
                 <div class="absolute inset-10 bg-clinic-blue/10 rounded-full blur-3xl -z-10"></div>
                 
                 <div class="relative max-w-sm sm:max-w-md lg:max-w-none rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
-                    <img src="{{ asset('images/doctor_new.jpg') }}" alt="{{ \App\Models\Setting::site('clinic_name') }}" class="w-full h-auto object-cover max-h-[500px]" decoding="async" fetchpriority="high">
+                    @php
+                        $heroBanner = now('Asia/Ho_Chi_Minh')->lte(\Carbon\Carbon::create(2027, 2, 10, 23, 59, 59, 'Asia/Ho_Chi_Minh'))
+                            ? 'images/banner_tet.jpg'
+                            : 'images/doctor_new.jpg';
+                    @endphp
+                    <img src="{{ asset($heroBanner) }}" alt="{{ \App\Models\Setting::site('clinic_name') }}" class="w-full h-auto object-cover max-h-[500px]" decoding="async" fetchpriority="high">
                 </div>
             </div>
 
